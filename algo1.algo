@@ -1,0 +1,64 @@
+ALGORITHM sum_distinct
+VAR
+    sum : INTEGER
+    set1, set2 : ARRAY_OF INTEGER[50]
+    n1, n2, i, j, k, l : INTEGER
+    found : BOOLEAN
+
+BEGIN
+// Initialization
+sum := 0
+
+// ---------------------------------INPUT------------------------------------
+// Read first array
+Write("Enter the size of the first array")
+Read(n1)
+
+Write("Enter the size of the second array")
+Read(n2)
+
+Write("Enter the elements of the first array")
+FOR i FROM 0 TO n1 - 1 DO
+    Read(set1[i])
+END_FOR
+
+Write("Enter the elements of the second array")
+FOR j FROM 0 TO n2 - 1 DO
+    Read(set2[j])
+END_FOR
+
+// ----------------------------------PROCESSING-----------------------------------
+// Search for elements of the first array that are not in the second array
+FOR k FROM 0 TO n1 - 1 DO
+    found := false
+
+    FOR l FROM 0 TO n2 - 1 DO
+        IF (set1[k] = set2[l]) THEN
+            found := true
+        END_IF
+    END_FOR
+
+    IF (found = false) THEN
+        sum := sum + set1[k]
+    END_IF
+END_FOR
+
+// Search for elements of the second array that are not in the first array
+FOR k FROM 0 TO n2 - 1 DO
+    found := false
+
+    FOR l FROM 0 TO n1 - 1 DO
+        IF (set2[k] = set1[l]) THEN
+            found := true
+        END_IF
+    END_FOR
+
+    IF (found = false) THEN
+        sum := sum + set2[k]
+    END_IF
+END_FOR
+
+// ----------------------------------OUTPUT-------------------------
+Write("The sum of distinct elements in both arrays is ", sum)
+
+END
